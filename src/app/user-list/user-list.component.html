@@ -1,0 +1,35 @@
+<h2>Users List</h2>
+
+<a [routerLink]="['/create-user']">Create New User</a>
+
+<div *ngIf="users$ | async as users; else loadingOrError">
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let user of users">
+        <td>{{ user.name }}</td>
+        <td>{{ user.email }}</td>
+        <td>
+          <button [routerLink]="['/users', user.id]">View / Edit</button>
+
+          <button (click)="onDelete(user.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<ng-template #loadingOrError>
+  <div *ngIf="errorMessage; else loading">
+    Error: {{ errorMessage }}
+  </div>
+  <ng-template #loading>
+    Loading users...
+  </ng-template>
+</ng-template>

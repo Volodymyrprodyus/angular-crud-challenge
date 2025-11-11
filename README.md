@@ -1,59 +1,43 @@
-# CrudChallenge
+Angular CRUD Challenge
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.9.
+This project is a technical assessment for the Front End Developer position. It implements a simple CRUD application using Angular and the JSONPlaceholder API.
 
-## Development server
+Features
 
-To start a local development server, run:
+View a list of users (/users)
 
-```bash
-ng serve
-```
+Create a new user (/create-user)
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+View, Edit, and Delete a specific user (/users/:id)
 
-## Code scaffolding
+Built with Angular Standalone Components
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Reactive Forms for user input
 
-```bash
-ng generate component component-name
-```
+HttpClient with RxJS for API communication
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Requirements
 
-```bash
-ng generate --help
-```
+Node.js (v18+ recommended)
 
-## Building
+Angular CLI
 
-To build the project run:
+How to Run
 
-```bash
-ng build
-```
+Clone the repository:
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+git clone https://github.com/Volodymyrprodyus/angular-crud-challenge.git
+cd crud-challenge
 
-## Running unit tests
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+Install dependencies:
 
-```bash
-ng test
-```
+npm install
 
-## Running end-to-end tests
 
-For end-to-end (e2e) testing, run:
+Run the application:
 
-```bash
-ng e2e
-```
+ng serve --open
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
 
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+The application will be available at http://localhost:4200/.

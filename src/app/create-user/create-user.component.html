@@ -1,0 +1,11 @@
+<a [routerLink]="['/users']">&larr; Back to list</a>
+<h2>Create New User</h2>
+
+<app-user-form (formSubmit)="onCreateSubmit($event)"></app-user-form>
+
+<div
+  *ngIf="errorMessage"
+  style="color: red; margin-top: 1rem;"
+>
+  Error: {{ errorMessage }}
+</div>

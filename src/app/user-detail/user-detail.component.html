@@ -1,0 +1,36 @@
+<a [routerLink]="['/users']">&larr; Back to list</a>
+
+<div *ngIf="user$ | async as user; else loadingOrError">
+
+  <div *ngIf="!isEditing">
+    <h1>{{ user.name }}</h1>
+    <p><strong>Email:</strong> {{ user.email }}</p>
+    <p><strong>Phone:</strong> {{ user.phone }}</p>
+    <p>
+      <strong>Address:</strong>
+      {{ user.address.street }}, {{ user.address.suite }}, {{ user.address.city }}
+    </p>
+    <button (click)="isEditing = true">Edit</button>
+    <button (click)="onDelete()">Delete</button>
+  </div>
+
+  <div *ngIf="isEditing">
+    <h2>Edit {{ user.name }}</h2>
+    <app-user-form
+      [initialUser]="currentUser"
+      (formSubmit)="onEditSubmit($event)"
+    >
+    </app-user-form>
+    <button (click)="isEditing = false">Cancel</button>
+  </div>
+
+</div>
+
+<ng-template #loadingOrError>
+  <div *ngIf="errorMessage; else loading">
+    Error: {{ errorMessage }}
+  </div>
+  <ng-template #loading>
+    Loading user details...
+  </ng-template>
+</ng-template>
